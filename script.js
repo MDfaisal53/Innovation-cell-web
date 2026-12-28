@@ -135,3 +135,336 @@ revealElements.forEach(element => {
     observer.observe(element);
 
 });
+/* =========================================
+   INNOVATION IMAGE SLIDER
+========================================= */
+
+const slides = document.querySelectorAll(".innovation-slider .slide");
+const dots = document.querySelectorAll(".innovation-slider .dot");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let currentSlide = 0;
+let slideInterval;
+
+
+/* =========================================
+   SHOW SLIDE
+========================================= */
+
+function showSlide(index) {
+
+    if (index >= slides.length) {
+        currentSlide = 0;
+    } 
+    else if (index < 0) {
+        currentSlide = slides.length - 1;
+    } 
+    else {
+        currentSlide = index;
+    }
+
+    /* Remove active class */
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+
+
+    /* Add active class */
+
+    slides[currentSlide].classList.add("active");
+
+    dots[currentSlide].classList.add("active");
+}
+
+
+/* =========================================
+   NEXT SLIDE
+========================================= */
+
+function nextSlide() {
+    showSlide(currentSlide + 1);
+}
+
+
+/* =========================================
+   PREVIOUS SLIDE
+========================================= */
+
+function previousSlide() {
+    showSlide(currentSlide - 1);
+}
+
+
+/* =========================================
+   BUTTON EVENTS
+========================================= */
+
+nextBtn.addEventListener("click", () => {
+
+    nextSlide();
+
+    restartSlider();
+
+});
+
+
+prevBtn.addEventListener("click", () => {
+
+    previousSlide();
+
+    restartSlider();
+
+});
+
+
+/* =========================================
+   DOT NAVIGATION
+========================================= */
+
+dots.forEach(dot => {
+
+    dot.addEventListener("click", () => {
+
+        const slideNumber = parseInt(
+            dot.getAttribute("data-slide")
+        );
+
+        showSlide(slideNumber);
+
+        restartSlider();
+
+    });
+
+});
+
+
+/* =========================================
+   AUTOMATIC SLIDER
+========================================= */
+
+function startSlider() {
+
+    slideInterval = setInterval(() => {
+
+        nextSlide();
+
+    }, 5000);
+
+}
+
+
+/* =========================================
+   RESTART SLIDER
+========================================= */
+
+function restartSlider() {
+
+    clearInterval(slideInterval);
+
+    startSlider();
+
+}
+
+
+/* =========================================
+   START SLIDER
+========================================= */
+
+showSlide(0);
+
+startSlider();
+/* =========================================
+   ADD NEW PROJECT
+========================================= */
+
+const openProjectForm = document.getElementById("openProjectForm");
+const closeProjectForm = document.getElementById("closeProjectForm");
+const projectModal = document.getElementById("projectModal");
+const projectForm = document.getElementById("projectForm");
+
+const projectGrid = document.querySelector(".project-grid");
+
+
+/* OPEN PROJECT FORM */
+
+openProjectForm.addEventListener("click", () => {
+
+    projectModal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+});
+
+
+/* CLOSE PROJECT FORM */
+
+closeProjectForm.addEventListener("click", () => {
+
+    projectModal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+});
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+projectModal.addEventListener("click", (event) => {
+
+    if (event.target === projectModal) {
+
+        projectModal.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        projectModal.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+
+/* SUBMIT PROJECT */
+
+projectForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const projectName =
+        document.getElementById("projectName").value;
+
+    const projectTeam =
+        document.getElementById("projectTeam").value;
+
+    const projectDescription =
+        document.getElementById("projectDescription").value;
+
+    const projectImage =
+        document.getElementById("projectImage").files[0];
+
+    const projectLink =
+        document.getElementById("projectLink").value;
+
+
+    /* CHECK IMAGE */
+
+    if (!projectImage) {
+
+        alert("Please select a project image.");
+
+        return;
+
+    }
+
+
+    /* CREATE IMAGE URL */
+
+    const imageURL = URL.createObjectURL(projectImage);
+
+
+    /* CREATE NEW PROJECT CARD */
+
+    const newProject = document.createElement("div");
+
+    newProject.className = "project-card new-project-card";
+
+
+    newProject.innerHTML = `
+
+        <div class="project-image">
+
+            <img
+                src="${imageURL}"
+                alt="${projectName}"
+            >
+
+        </div>
+
+
+        <div class="project-content">
+
+            <h3>${projectName}</h3>
+
+            <p>
+                ${projectDescription}
+            </p>
+
+
+            <div class="project-footer">
+
+                <span>
+
+                    <i class="fa-solid fa-users"></i>
+
+                    ${projectTeam}
+
+                </span>
+
+
+                ${
+                    projectLink
+                    ?
+                    `<a href="${projectLink}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    </a>`
+                    :
+                    `<span>
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </span>`
+                }
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* ADD CARD TO PROJECT GRID */
+
+    projectGrid.appendChild(newProject);
+
+
+    /* CLOSE MODAL */
+
+    projectModal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+
+    /* RESET FORM */
+
+    projectForm.reset();
+
+
+    /* SUCCESS MESSAGE */
+
+    alert(
+        "Project added successfully! 🚀"
+    );
+
+});

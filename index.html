@@ -39,11 +39,11 @@
             </div>
 
             <div class="logo-text">
-                <strong>APJAK</strong>
+                <strong>ITM</strong>
                 <span>Innovation Cell</span>
             </div>
 
-        </a>
+          </a>
 
         <button class="menu-btn" id="menuBtn">
             <i class="fa-solid fa-bars"></i>
@@ -56,7 +56,7 @@
             </li>
 
             <li>
-                <a href="#about">About</a>
+                <a href="#about">About Us</a>
             </li>
 
             <li>
@@ -72,7 +72,7 @@
             </li>
 
             <li>
-                <a href="#team">Team</a>
+                <a href="#team">Our Members</a>
             </li>
 
             <li>
@@ -92,8 +92,10 @@
 
 <section class="hero" id="home">
 
-    <div class="hero-background"></div>
-
+    <div class="hero-background">
+        
+    </div>
+-
     <div class="container hero-content">
 
         <div class="hero-text">
@@ -129,7 +131,7 @@
             <div class="hero-stats">
 
                 <div>
-                    <strong>50+</strong>
+                    <strong>100+</strong>
                     <span>Projects</span>
                 </div>
 
@@ -178,7 +180,87 @@
     </div>
 
 </section>
+<!-- ================= ADD NEW PROJECT MODAL ================= -->
 
+<div class="project-modal" id="projectModal">
+
+    <div class="project-modal-content">
+
+        <button class="close-project-modal" id="closeProjectForm">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="project-form-heading">
+            <span>STUDENT INNOVATION</span>
+            <h2>Add New <span>Project</span></h2>
+            <p>Submit your innovative project to the Innovation Cell.</p>
+        </div>
+
+        <form id="projectForm">
+
+            <div class="project-form-row">
+
+                <div>
+                    <label>Project Name</label>
+                    <input
+                        type="text"
+                        id="projectName"
+                        placeholder="Enter project name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Student / Team Name</label>
+                    <input
+                        type="text"
+                        id="projectTeam"
+                        placeholder="Enter student or team name"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div>
+                <label>Project Description</label>
+                <textarea
+                    id="projectDescription"
+                    rows="4"
+                    placeholder="Describe your project..."
+                    required
+                ></textarea>
+            </div>
+
+            <div>
+                <label>Project Image</label>
+                <input
+                    type="file"
+                    id="projectImage"
+                    accept="image/*"
+                    required
+                >
+            </div>
+
+            <div>
+                <label>Project Link <span>(Optional)</span></label>
+                <input
+                    type="url"
+                    id="projectLink"
+                    placeholder="https://example.com"
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary project-submit-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Project
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
 <!-- ================= ABOUT ================= -->
 
@@ -205,26 +287,81 @@
 
 
         <div class="about-grid">
+            <div class="about-image innovation-slider">
 
-            <div class="about-image">
+    <!-- Slides -->
+    <div class="slides">
 
-                <img src="images/innovation.jpg"
-                     alt="Students working on innovation">
-
-                <div class="experience-card">
-
-                    <strong>5+</strong>
-
-                    <span>
-                        Years of
-                        <br>
-                        Innovation
-                    </span>
-
-                </div>
-
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <img src="innovation cell pic.jpeg" alt="Innovation Cell">
+            <div class="slide-caption">
+                <span>01</span>
+                <h3>Inspiring Innovation</h3>
+                <p>Encouraging students to think creatively.</p>
             </div>
+        </div>
 
+        <!-- Slide 2 -->
+        <div class="slide">
+            <img src="student.jpeg" alt="Building a Culture of Innovation">
+            <div class="slide-caption">
+                <span>02</span>
+                <h3>Building a Culture of Innovation</h3>
+                <p>Creating an environment where ideas become solutions.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <img src="project.jpeg" alt="Student Innovation">
+            <div class="slide-caption">
+                <span>03</span>
+                <h3>Student Innovation</h3>
+                <p>Transforming innovative ideas into real projects.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Previous Button -->
+    <button class="slider-btn prev-btn" id="prevBtn" aria-label="Previous Slide">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <!-- Next Button -->
+    <button class="slider-btn next-btn" id="nextBtn" aria-label="Next Slide">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Slide Indicators -->
+    <div class="slider-dots">
+
+        <button class="dot active" data-slide="0" aria-label="Slide 1"></button>
+
+        <button class="dot" data-slide="1" aria-label="Slide 2"></button>
+
+        <button class="dot" data-slide="2" aria-label="Slide 3"></button>
+
+    </div>
+
+    <!-- Existing Experience Card -->
+    <div class="experience-card">
+        <strong>5+</strong>
+
+        <span>
+            Years of
+            <br>
+            Innovation Cell
+        </span>
+    </div>
+
+</div>
+
+            <!-- <div class="about-image">
+
+                <img src="student.jpeg"
+                     alt="Students working on innovation"> -->
 
             <div class="about-content">
 
@@ -466,7 +603,7 @@
                     </span>
 
                     <h3>
-                        Kalam Innovation Hackathon 2026
+                        Junior Kalam Award 2026
                     </h3>
 
                     <p>
@@ -491,13 +628,14 @@
                 </div>
 
             </div>
+   <div class="events-grid">
 
 
             <div class="event-card">
 
                 <div class="event-date">
 
-                    <strong>25</strong>
+                    <strong>15</strong>
                     <span>SEP</span>
 
                 </div>
@@ -505,28 +643,27 @@
                 <div class="event-content">
 
                     <span class="event-type">
-                        WORKSHOP
+                        HACKATHON
                     </span>
 
                     <h3>
-                        AI & Future Technology Workshop
+                        UPCOMING EVENT LISTEN HERE
                     </h3>
 
                     <p>
-                        Discover artificial intelligence,
-                        robotics and emerging technologies.
+                        MOTIVE OF THE EVENT 
                     </p>
 
                     <div class="event-info">
 
                         <span>
                             <i class="fa-regular fa-clock"></i>
-                            11:00 AM
+                            10:00 AM
                         </span>
 
                         <span>
                             <i class="fa-solid fa-location-dot"></i>
-                            Seminar Hall
+                            Innovation Lab
                         </span>
 
                     </div>
@@ -534,6 +671,7 @@
                 </div>
 
             </div>
+
 
 
             <div class="event-card">
@@ -552,7 +690,7 @@
                     </span>
 
                     <h3>
-                        Student Startup Pitch Day
+                        Startup Idias
                     </h3>
 
                     <p>
@@ -607,29 +745,25 @@
 
         </div>
 
-
         <div class="project-grid">
 
             <div class="project-card">
 
                 <div class="project-image">
 
-                    <img src="images/students.jpg"
-                         alt="Smart Agriculture Project">
+                    <img src="smartdc.jpeg"
+                         alt="Smart DC Cooler System">
 
-                    <span>
-                        IoT
-                    </span>
 
                 </div>
 
                 <div class="project-content">
 
-                    <h3>Smart Agriculture System</h3>
+                    <h3>Smart DC Cooler System</h3>
 
                     <p>
-                        IoT-based system for monitoring soil,
-                        temperature and crop conditions.
+                        IoT-based system use through DC Current,
+                        Save electricity, focus on save energy mission.
                     </p>
 
                     <div class="project-footer">
@@ -657,9 +791,6 @@
                     <img src="images/innovation.jpg"
                          alt="Emergency QR Project">
 
-                    <span>
-                        Web
-                    </span>
 
                 </div>
 
@@ -697,9 +828,6 @@
                     <img src="images/apj-abdul-kalam.jpg"
                          alt="Smart Transport Project">
 
-                    <span>
-                        Robotics
-                    </span>
 
                 </div>
 
@@ -731,17 +859,19 @@
 
         </div>
 
-
+<div class="center-btn">
+    <a href="allprojects.html" class="btn btn-primary">
+        <i class="fa-solid fa-compass"></i>
+        Explore More
+    </a>
+</div>
         <div class="center-btn">
+    <button type="button" class="btn btn-primary" id="openProjectForm">
+        <i class="fa-solid fa-plus"></i>
+        Add New Project
+    </button>
+</div>
 
-            <a href="#" class="btn btn-primary">
-                View All Projects
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
 
 </section>
 
@@ -1062,11 +1192,11 @@
                 <a href="#home" class="logo">
 
                     <div class="logo-icon">
-                        <i class="fa-solid fa-lightbulb"></i>
+                        <img src="2nd logo.png">
                     </div>
 
                     <div class="logo-text">
-                        <strong>APJAK</strong>
+                        <strong>ITM</strong>
                         <span>Innovation Cell</span>
                     </div>
 
